@@ -1,0 +1,30 @@
+# FeShield: flags pull request changes that are inconsistent with this repository.
+# Docs: https://github.com/itzanway/feshield
+name: FeShield
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  feshield:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the merge base must be available
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: .feshield-cache
+          key: feshield-${{ github.event.pull_request.base.sha }}
+          restore-keys: feshield-
+      - uses: itzanway/feshield@v1
+        with:
+          base-sha: ${{ github.event.pull_request.base.sha }}
+          head-sha: ${{ github.event.pull_request.head.sha }}
+          fail-on-findings: 'false' # warning-only: change to 'true' to block merges
