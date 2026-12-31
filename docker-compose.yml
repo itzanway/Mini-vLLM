@@ -1,0 +1,28 @@
+# Full stack: API server + dashboard.
+#
+#   docker compose up --build                      # CPU, GPT-2
+#   MODEL=HuggingFaceTB/SmolLM2-360M-Instruct docker compose up --build
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+#
+# Dashboard: http://localhost:3000    API: http://localhost:8000/v1
+
+services:
+  backend:
+    build: .
+    command: ["${MODEL:-gpt2}"]
+    ports:
+      - "8000:8000"
+    volumes:
+      - hf_cache:/hf_cache   # keep downloaded weights across restarts
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  hf_cache:
