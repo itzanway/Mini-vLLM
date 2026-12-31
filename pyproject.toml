@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mini-vllm"
+dynamic = ["version"]
+description = "A small, readable LLM inference engine that follows the anatomy of vLLM"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2",
+    "transformers>=4.56",
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.29",
+    "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.5"]
+
+[project.scripts]
+mini-vllm = "mini_vllm.entrypoints.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "mini_vllm.version.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["mini_vllm*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "UP006", "UP007", "UP035", "UP045", "B008", "B905"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["mini_vllm", "conftest"]
