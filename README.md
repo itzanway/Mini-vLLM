@@ -213,9 +213,15 @@ Once built, the server shows the dashboard at its root,
 endpoints instead). For frontend development, `npm run dev` serves it with hot
 reload on `http://localhost:3000`.
 
-A chat window plus live engine internals: running / waiting requests, tokens
-per second, KV cache usage, prefix-cache hit rate, time to first token and
-preemptions. The dev server proxies API calls to `localhost:8000`
+- **Playground**: chat or text completion (picked from the served model),
+  sampling controls, a Stop button that aborts the request server-side, and
+  per-response stats (tokens, time to first token, tokens/s, prefix-cache hits).
+- **Engine panel**: throughput and running/waiting charts over the last
+  minute, batch slots, KV cache usage, prefix-cache hit rate and counters.
+- **Load generator**: sends a burst of 4-32 concurrent requests so you can
+  watch continuous batching fill the slots and drain the queue.
+
+Light and dark themes; the dev server proxies API calls to `localhost:8000`
 (override with `BACKEND_URL`).
 
 ### Docker
